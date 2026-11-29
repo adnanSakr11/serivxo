@@ -5,8 +5,7 @@ import 'package:servixo/core/const/app_const.dart';
 import 'package:servixo/core/di/injection.dart';
 import 'package:servixo/features/auth/presentation/widgets/auth_button.dart';
 import 'package:servixo/features/setup/presentation/cubits/profile_photo_cubit.dart';
-
-import '../../../home/presentation/home_screen.dart';
+import '../../../../core/navigation/post_auth_route.dart';
 
 class ProfilePhotoScreen extends StatelessWidget {
   const ProfilePhotoScreen({super.key});
@@ -59,18 +58,13 @@ class _ProfilePhotoView extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
 
     return BlocConsumer<ProfilePhotoCubit, ProfilePhotoState>(
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state.completed) {
-          Navigator.pushNamedAndRemoveUntil(
-              context, HomeScreen.id, (_) => false);
+          final route = await resolvePostVerifiedRoute();
+          if (!context.mounted) return;
+          Navigator.pushNamedAndRemoveUntil(context, route, (_) => false);
         } else if (state.error != null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(
-              content: Text(state.error!),
-              backgroundColor: Colors.red,
-              behavior: SnackBarBehavior.floating,
-            ));
+          // snackbar زي ما هو
         }
       },
       builder: (context, state) {
@@ -89,13 +83,15 @@ class _ProfilePhotoView extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: 10),
-                  Text('Add a profile photo',
-                      style: TextStyle(
-                        fontFamily: fontFamily,
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: colors.onSurface,
-                      )),
+                  Text(
+                    'Add a profile photo',
+                    style: TextStyle(
+                      fontFamily: fontFamily,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     'A clear photo helps providers and customers trust each other.',
@@ -113,13 +109,19 @@ class _ProfilePhotoView extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 80,
-                          backgroundColor: colors.primary.withValues(alpha: 0.1),
-                          backgroundImage:
-                              hasPhoto ? MemoryImage(state.bytes!) : null,
+                          backgroundColor: colors.primary.withValues(
+                            alpha: 0.1,
+                          ),
+                          backgroundImage: hasPhoto
+                              ? MemoryImage(state.bytes!)
+                              : null,
                           child: hasPhoto
                               ? null
-                              : Icon(Icons.person_outline,
-                                  size: 80, color: colors.primary),
+                              : Icon(
+                                  Icons.person_outline,
+                                  size: 80,
+                                  color: colors.primary,
+                                ),
                         ),
                         Positioned(
                           right: 0,
@@ -127,8 +129,11 @@ class _ProfilePhotoView extends StatelessWidget {
                           child: CircleAvatar(
                             radius: 22,
                             backgroundColor: colors.primary,
-                            child: const Icon(Icons.camera_alt_outlined,
-                                color: Colors.white, size: 22),
+                            child: const Icon(
+                              Icons.camera_alt_outlined,
+                              color: Colors.white,
+                              size: 22,
+                            ),
                           ),
                         ),
                       ],
@@ -140,20 +145,21 @@ class _ProfilePhotoView extends StatelessWidget {
                     isLoading: state.busy,
                     backgroundColor: colors.primary,
                     textColor: colors.surface,
-                    onTap: hasPhoto
-                        ? cubit.finish
-                        : () => _pickSource(context),
+                    onTap: hasPhoto ? cubit.finish : () => _pickSource(context),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
-                    onPressed:
-                        state.busy ? null : () => cubit.finish(skipPhoto: true),
-                    child: Text('Skip for now',
-                        style: TextStyle(
-                          fontFamily: fontFamily,
-                          fontSize: 16,
-                          color: colors.onSurface,
-                        )),
+                    onPressed: state.busy
+                        ? null
+                        : () => cubit.finish(skipPhoto: true),
+                    child: Text(
+                      'Skip for now',
+                      style: TextStyle(
+                        fontFamily: fontFamily,
+                        fontSize: 16,
+                        color: colors.onSurface,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 20),
                 ],

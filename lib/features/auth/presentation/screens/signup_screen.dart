@@ -47,11 +47,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void _showError(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-        behavior: SnackBarBehavior.floating,
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   void _submit() {
@@ -62,12 +64,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
     context.read<AuthCubit>().signUp(
-          email: _emailCtrl.text.trim(),
-          password: _passCtrl.text,
-          displayName: _nameCtrl.text.trim(),
-          phone: _normalizedPhone,
-          role: _role,
-        );
+      email: _emailCtrl.text.trim(),
+      password: _passCtrl.text,
+      displayName: _nameCtrl.text.trim(),
+      phone: _normalizedPhone,
+      role: _role,
+    );
   }
 
   @override
@@ -78,7 +80,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthSuccess) {
-          // The datasource already sent the verification email.
           Navigator.pushNamedAndRemoveUntil(
             context,
             EmailVerificationScreen.id,
@@ -91,7 +92,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: colors.surface,
           elevation: 0,
           iconTheme: IconThemeData(color: colors.onSurface),
         ),
@@ -108,13 +109,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     children: [
                       Image.asset(appLogo, height: 55, width: 55),
                       const SizedBox(width: 5),
-                      Text('Servixo',
-                          style: TextStyle(
-                            color: colors.onSurface,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 32,
-                            fontFamily: fontFamily,
-                          )),
+                      Text(
+                        'Servixo',
+                        style: TextStyle(
+                          color: colors.onSurface,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 32,
+                          fontFamily: fontFamily,
+                        ),
+                      ),
                     ],
                   ),
                   Center(
@@ -128,13 +131,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  Text('Create An Account',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontFamily: fontFamily,
-                        fontSize: 24,
-                        color: colors.onSurface,
-                      )),
+                  Text(
+                    'Create An Account',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontFamily: fontFamily,
+                      fontSize: 24,
+                      color: colors.onSurface,
+                    ),
+                  ),
                   const SizedBox(height: 14),
                   _RoleToggle(
                     selected: _role,
@@ -146,8 +151,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     controller: _nameCtrl,
                     width: double.infinity,
                     hintText: 'Full Name',
-                    prefixIcon:
-                        Icon(Icons.person_outline, color: colors.onSurface),
+                    prefixIcon: Icon(
+                      Icons.person_outline,
+                      color: colors.onSurface,
+                    ),
                     validator: (v) => (v == null || v.trim().length < 2)
                         ? 'Enter your name'
                         : null,
@@ -159,13 +166,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     width: double.infinity,
                     hintText: 'Email Address',
                     keyboardType: TextInputType.emailAddress,
-                    prefixIcon:
-                        Icon(Icons.email_outlined, color: colors.onSurface),
+                    prefixIcon: Icon(
+                      Icons.email_outlined,
+                      color: colors.onSurface,
+                    ),
                     validator: (v) {
                       final value = v?.trim() ?? '';
                       if (value.isEmpty) return 'Email is required';
-                      if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
-                          .hasMatch(value)) {
+                      if (!RegExp(
+                        r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                      ).hasMatch(value)) {
                         return 'Enter a valid email';
                       }
                       return null;
@@ -201,8 +211,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     width: double.infinity,
                     hintText: 'Password',
                     isPassword: true,
-                    prefixIcon: Icon(Icons.lock_outline_rounded,
-                        color: colors.onSurface),
+                    prefixIcon: Icon(
+                      Icons.lock_outline_rounded,
+                      color: colors.onSurface,
+                    ),
                     validator: (v) => (v == null || v.length < 6)
                         ? 'At least 6 characters'
                         : null,
@@ -214,8 +226,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     width: double.infinity,
                     hintText: 'Confirm Password',
                     isPassword: true,
-                    prefixIcon: Icon(Icons.lock_outline_rounded,
-                        color: colors.onSurface),
+                    prefixIcon: Icon(
+                      Icons.lock_outline_rounded,
+                      color: colors.onSurface,
+                    ),
                     validator: (v) =>
                         v != _passCtrl.text ? 'Passwords do not match' : null,
                   ),
@@ -245,14 +259,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Widget _label(String text, ColorScheme colors) => Padding(
-        padding: const EdgeInsets.only(left: 2, bottom: 4),
-        child: Text(text,
-            style: TextStyle(
-              color: colors.onSurface,
-              fontFamily: fontFamily,
-              fontWeight: FontWeight.bold,
-            )),
-      );
+    padding: const EdgeInsets.only(left: 2, bottom: 4),
+    child: Text(
+      text,
+      style: TextStyle(
+        color: colors.onSurface,
+        fontFamily: fontFamily,
+        fontWeight: FontWeight.bold,
+      ),
+    ),
+  );
 }
 
 class _RoleToggle extends StatelessWidget {
@@ -317,13 +333,15 @@ class _RoleChip extends StatelessWidget {
             Icon(icon, size: 20, color: fg),
             const SizedBox(width: 8),
             Flexible(
-              child: Text(label,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: fg,
-                    fontFamily: fontFamily,
-                    fontWeight: FontWeight.w600,
-                  )),
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: fg,
+                  fontFamily: fontFamily,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ),
@@ -403,12 +421,15 @@ class _TermsRow extends StatelessWidget {
         ),
         Expanded(
           child: Text.rich(
-            TextSpan(style: base, children: [
-              const TextSpan(text: 'I agree to the '),
-              TextSpan(text: 'Terms of Service', style: link),
-              const TextSpan(text: ' and '),
-              TextSpan(text: 'Privacy Policy.', style: link),
-            ]),
+            TextSpan(
+              style: base,
+              children: [
+                const TextSpan(text: 'I agree to the '),
+                TextSpan(text: 'Terms of Service', style: link),
+                const TextSpan(text: ' and '),
+                TextSpan(text: 'Privacy Policy.', style: link),
+              ],
+            ),
           ),
         ),
       ],

@@ -1,0 +1,14 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "servixo",
+      "request": "launch",
+      "type": "dart",
+      "args": [
+        "--dart-define=IMGBB_API_KEY=25f2fdda3a7d61543363500454a371de"
+      ]
+    }
+  ]
+}

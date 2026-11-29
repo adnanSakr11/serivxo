@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:servixo/core/config/app_config.dart';
 import 'package:servixo/core/error/exceptions.dart';
+import 'package:servixo/core/navigation/account_resolver.dart';
 import 'package:servixo/features/setup/data/image_upload_service.dart';
 
 class ProfilePhotoState extends Equatable {
@@ -27,13 +28,12 @@ class ProfilePhotoState extends Equatable {
     bool? busy,
     bool? completed,
     String? error,
-  }) =>
-      ProfilePhotoState(
-        bytes: bytes ?? this.bytes,
-        busy: busy ?? this.busy,
-        completed: completed ?? this.completed,
-        error: error,
-      );
+  }) => ProfilePhotoState(
+    bytes: bytes ?? this.bytes,
+    busy: busy ?? this.busy,
+    completed: completed ?? this.completed,
+    error: error,
+  );
 
   @override
   List<Object?> get props => [bytes, busy, completed, error];
@@ -49,10 +49,10 @@ class ProfilePhotoCubit extends Cubit<ProfilePhotoState> {
     required FirebaseAuth auth,
     required FirebaseFirestore firestore,
     required ImageUploadService uploader,
-  })  : _auth = auth,
-        _db = firestore,
-        _uploader = uploader,
-        super(const ProfilePhotoState());
+  }) : _auth = auth,
+       _db = firestore,
+       _uploader = uploader,
+       super(const ProfilePhotoState());
 
   Future<void> pick(ImageSource source) async {
     try {
@@ -84,12 +84,17 @@ class ProfilePhotoCubit extends Cubit<ProfilePhotoState> {
         await user.updatePhotoURL(url);
         data[AppConfig.fieldPhoto] = url;
       }
-      await _db.collection(AppConfig.usersCollection).doc(user.uid).update(data);
+      // The account lives in either `users` or `workers`.
+      final acc = await loadAccount(_db, user.uid);
+      if (acc.ref == null) throw StateError('Account document not found');
+      await acc.ref!.update(data);
       emit(state.copyWith(busy: false, completed: true));
     } on UploadException catch (e) {
       emit(state.copyWith(busy: false, error: e.message));
     } catch (_) {
-      emit(state.copyWith(busy: false, error: 'Something went wrong. Try again.'));
+      emit(
+        state.copyWith(busy: false, error: 'Something went wrong. Try again.'),
+      );
     }
   }
 }

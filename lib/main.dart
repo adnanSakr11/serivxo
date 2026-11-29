@@ -12,10 +12,12 @@ import 'package:servixo/features/auth/presentation/screens/login_screen.dart';
 import 'package:servixo/features/auth/presentation/screens/signup_screen.dart';
 import 'package:servixo/shared/presentation/screens/splash_screen.dart';
 
+import 'features/home/presentation/screens/worker_home_screen.dart';
+import 'features/setup/presentation/screens/complete_profile_screen.dart';
 import 'features/setup/presentation/screens/permissions_screen.dart';
 import 'features/setup/presentation/screens/profile_photo_screen.dart';
 import 'firebase_options.dart';
-import 'features/home/presentation/home_screen.dart';
+import 'features/home/presentation/screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +36,8 @@ class Servixo extends StatelessWidget {
         BlocProvider<AuthCubit>(create: (_) => sl<AuthCubit>()),
         BlocProvider<GoogleAuthCubit>(create: (_) => sl<GoogleAuthCubit>()),
         BlocProvider<ForgotPasswordCubit>(
-            create: (_) => sl<ForgotPasswordCubit>()),
+          create: (_) => sl<ForgotPasswordCubit>(),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -45,9 +48,12 @@ class Servixo extends StatelessWidget {
           SignUpScreen.id: (_) => const SignUpScreen(),
           ForgotPasswordPage.id: (_) => const ForgotPasswordPage(),
           HomeScreen.id: (_) => const HomeScreen(),
+          CompleteProfileScreen.id: (_) => const CompleteProfileScreen(),
+          WorkerHomeScreen.id: (_) => const WorkerHomeScreen(),
           EmailVerificationScreen.id: (ctx) => EmailVerificationScreen(
-                sendOnOpen: ModalRoute.of(ctx)?.settings.arguments == true,
-              ),
+            sendOnOpen: ModalRoute.of(ctx)?.settings.arguments == true,
+          ),
+
           PermissionsScreen.id: (_) => const PermissionsScreen(),
           ProfilePhotoScreen.id: (_) => const ProfilePhotoScreen(),
         },

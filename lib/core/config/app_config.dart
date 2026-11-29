@@ -18,4 +18,11 @@ class AppConfig {
   static const String fieldSetupComplete = 'setupComplete';
   static const String fieldLocation = 'location';
   static const String fieldLocationUpdatedAt = 'locationUpdatedAt';
+  static const String workersCollection = 'workers';
+  static const String fieldProfileComplete = 'profileComplete';
+  static const String fieldCraft = 'craft';
+  static const String fieldExperience = 'experienceYears';
+  static const String fieldAbout = 'about';
+  static const String fieldAreas = 'serviceAreas';
+  static const String fieldPortfolio = 'portfolio';
 }

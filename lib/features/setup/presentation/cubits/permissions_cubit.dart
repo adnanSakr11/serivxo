@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:servixo/core/config/app_config.dart';
 import 'package:servixo/core/logging/app_logger.dart';
+import 'package:servixo/core/navigation/account_resolver.dart';
 
 class PermissionsState extends Equatable {
   final bool location;
@@ -74,7 +75,9 @@ class PermissionsCubit extends Cubit<PermissionsState> {
           timeLimit: Duration(seconds: 10),
         ),
       );
-      await _db.collection(AppConfig.usersCollection).doc(uid).update({
+      // The account lives in either `users` or `workers`.
+      final acc = await loadAccount(_db, uid);
+      await acc.ref?.update({
         AppConfig.fieldLocation: GeoPoint(pos.latitude, pos.longitude),
         AppConfig.fieldLocationUpdatedAt: FieldValue.serverTimestamp(),
       });

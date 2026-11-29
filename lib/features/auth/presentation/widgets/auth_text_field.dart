@@ -12,6 +12,7 @@ class AppTextFormField extends StatefulWidget {
   final TextEditingController? controller;
   final double? width;
   final TextInputType? keyboardType;
+  final int? maxLines;
 
   const AppTextFormField({
     super.key,
@@ -24,6 +25,7 @@ class AppTextFormField extends StatefulWidget {
     this.controller,
     this.width,
     this.keyboardType,
+    this.maxLines,
   });
 
   @override
@@ -54,6 +56,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         ],
       ),
       child: TextFormField(
+        maxLines: widget.isPassword ? 1 : widget.maxLines,
         controller: widget.controller,
         validator: widget.validator,
         onChanged: widget.onChanged,
@@ -68,6 +71,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
             fontFamily: fontFamily,
             letterSpacing: 1.2,
           ),
+
           prefixIcon: widget.prefixIcon,
           prefixIconColor: colors.onSurface,
           suffixIcon: widget.isPassword

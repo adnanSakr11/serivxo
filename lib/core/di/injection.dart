@@ -21,6 +21,7 @@ import '../../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../../features/auth/presentation/cubit/google_auth_cubit.dart';
 
 import '../../features/setup/data/image_upload_service.dart';
+import '../../features/setup/presentation/cubits/complete_profile_cubit.dart';
 import '../../features/setup/presentation/cubits/permissions_cubit.dart';
 import '../../features/setup/presentation/cubits/profile_photo_cubit.dart';
 
@@ -50,6 +51,13 @@ void _registerExternal() {
 }
 
 void _registerSetup() {
+  sl.registerFactory(
+    () => CompleteProfileCubit(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+      uploader: sl<ImageUploadService>(),
+    ),
+  );
   sl.registerLazySingleton<http.Client>(() => http.Client());
 
   sl.registerLazySingleton(() => ImageUploadService(sl<http.Client>()));
