@@ -33,3 +33,7 @@ class LocationException implements Exception {
   final String message;
   const LocationException([this.message = 'Location error']);
 }
+
+class RateLimitException implements Exception {
+  const RateLimitException();
+}

@@ -37,6 +37,11 @@ class LocationFailure extends Failure {
   const LocationFailure([super.message = 'Failed to get location.']);
 }
 
+class RateLimitFailure extends Failure {
+  const RateLimitFailure(
+      [super.message = 'The assistant is busy right now. Please try again in a minute.']);
+}
+
 class UnknownFailure extends Failure {
   const UnknownFailure([super.message = 'An unexpected error occurred.']);
 }

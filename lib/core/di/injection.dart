@@ -5,6 +5,13 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
+import '../../features/assistant/data/datasources/assistant_remote_datasource.dart';
+import '../../features/assistant/data/datasources/customer_remote_datasource.dart';
+import '../../features/assistant/data/datasources/workers_remote_datasource.dart';
+import '../../features/assistant/data/repositories/assistant_repository_impl.dart';
+import '../../features/assistant/domain/repositories/assistant_repository.dart';
+import '../../features/assistant/domain/usecases/assistant_usecases.dart';
+import '../../features/assistant/presentation/cubit/chat_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -38,6 +45,7 @@ Future<void> initDependencies() async {
   _registerExternal();
   _registerSetup();
   _registerAuth();
+  _registerAssistant();
 }
 
 void _registerExternal() {
@@ -51,13 +59,6 @@ void _registerExternal() {
 }
 
 void _registerSetup() {
-  sl.registerFactory(
-    () => CompleteProfileCubit(
-      auth: sl<FirebaseAuth>(),
-      firestore: sl<FirebaseFirestore>(),
-      uploader: sl<ImageUploadService>(),
-    ),
-  );
   sl.registerLazySingleton<http.Client>(() => http.Client());
 
   sl.registerLazySingleton(() => ImageUploadService(sl<http.Client>()));
@@ -74,6 +75,50 @@ void _registerSetup() {
       auth: sl<FirebaseAuth>(),
       firestore: sl<FirebaseFirestore>(),
       uploader: sl<ImageUploadService>(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => CompleteProfileCubit(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+      uploader: sl<ImageUploadService>(),
+    ),
+  );
+}
+
+void _registerAssistant() {
+  sl.registerLazySingleton(() => WorkersRemoteDataSource(sl<FirebaseFirestore>()));
+
+  sl.registerLazySingleton(
+    () => CustomerRemoteDataSource(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+    ),
+  );
+
+  // Factories: every chat screen gets its own Gemini conversation.
+  sl.registerFactory(() => AssistantRemoteDataSource());
+
+  sl.registerFactory<AssistantRepository>(
+    () => AssistantRepositoryImpl(
+      assistant: sl<AssistantRemoteDataSource>(),
+      workers: sl<WorkersRemoteDataSource>(),
+      customer: sl<CustomerRemoteDataSource>(),
+    ),
+  );
+
+  sl.registerFactory(() => AskAssistantUseCase(sl<AssistantRepository>()));
+  sl.registerFactory(() => FindWorkersUseCase(sl<AssistantRepository>()));
+  sl.registerFactory(() => GetCustomerContextUseCase(sl<AssistantRepository>()));
+  sl.registerFactory(() => SaveGovernorateUseCase(sl<AssistantRepository>()));
+
+  sl.registerFactory(
+    () => ChatCubit(
+      askUseCase: sl<AskAssistantUseCase>(),
+      findWorkersUseCase: sl<FindWorkersUseCase>(),
+      getContextUseCase: sl<GetCustomerContextUseCase>(),
+      saveGovernorateUseCase: sl<SaveGovernorateUseCase>(),
     ),
   );
 }
