@@ -3,21 +3,22 @@ import '../../../../core/const/app_const.dart';
 import '../../domain/entities/assistant_reply.dart';
 import '../../domain/entities/worker_summary.dart';
 import '../cubit/chat_cubit.dart';
-import 'worker_card.dart';
+import 'chat_worker_card.dart';
 
 /// Arabic text must be laid out right-to-left, Flutter doesn't guess it.
 TextDirection textDirectionOf(String text) =>
     RegExp(r'[\u0600-\u06FF]').hasMatch(text)
-        ? TextDirection.rtl
-        : TextDirection.ltr;
+    ? TextDirection.rtl
+    : TextDirection.ltr;
 
 class MessageBubble extends StatelessWidget {
   const MessageBubble({super.key, required this.message});
   final ChatMessage message;
 
   @override
-  Widget build(BuildContext context) =>
-      message.fromUser ? _UserBubble(text: message.text) : _AssistantBubble(message: message);
+  Widget build(BuildContext context) => message.fromUser
+      ? _UserBubble(text: message.text)
+      : _AssistantBubble(message: message);
 }
 
 class _UserBubble extends StatelessWidget {
@@ -108,8 +109,10 @@ class _AssistantBubble extends StatelessWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   ),
                   SizedBox(width: 10),
-                  Text('Finding workers near you…',
-                      style: TextStyle(fontFamily: fontFamily)),
+                  Text(
+                    'Finding workers near you…',
+                    style: TextStyle(fontFamily: fontFamily),
+                  ),
                 ],
               ),
             ],
@@ -169,21 +172,21 @@ class _Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 12,
+        fontWeight: FontWeight.bold,
+        color: color,
+      ),
+    ),
+  );
 }
 
 class _SectionTitle extends StatelessWidget {
@@ -192,17 +195,17 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontFamily: fontFamily,
-            fontWeight: FontWeight.bold,
-            fontSize: 15,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontFamily: fontFamily,
+        fontWeight: FontWeight.bold,
+        fontSize: 15,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
+    ),
+  );
 }
 
 class _SafetyNote extends StatelessWidget {
@@ -211,26 +214,26 @@ class _SafetyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.orange.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(12),
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: Colors.orange.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.warning_amber_rounded, color: Colors.orange.shade800),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            note,
+            textDirection: textDirectionOf(note),
+            style: const TextStyle(fontFamily: fontFamily, fontSize: 14),
+          ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.warning_amber_rounded, color: Colors.orange.shade800),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                note,
-                textDirection: textDirectionOf(note),
-                style: const TextStyle(fontFamily: fontFamily, fontSize: 14),
-              ),
-            ),
-          ],
-        ),
-      );
+      ],
+    ),
+  );
 }
 
 class _WorkersSection extends StatelessWidget {
@@ -239,7 +242,8 @@ class _WorkersSection extends StatelessWidget {
   final String? craft;
 
   String get _heading {
-    if (result.radiusKm == 10) return 'Recommended ${craft ?? 'workers'} near you';
+    if (result.radiusKm == 10)
+      return 'Recommended ${craft ?? 'workers'} near you';
     if (result.radiusKm != null) {
       return 'No one within 10 km, showing workers within ${result.radiusKm} km';
     }
@@ -260,7 +264,7 @@ class _WorkersSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _SectionTitle(_heading),
-        for (final m in result.matches) WorkerCard(match: m),
+        for (final m in result.matches) ChatWorkerCard(match: m),
       ],
     );
   }

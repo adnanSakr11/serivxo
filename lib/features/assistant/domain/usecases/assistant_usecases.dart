@@ -30,12 +30,6 @@ class SaveGovernorateUseCase {
       _repository.saveGovernorate(governorate);
 }
 
-/// Finds the best workers for a craft:
-///  1. only workers who serve the customer's governorate (outer limit),
-///  2. nearest first, starting with 10 km and widening to 25 then 50 km
-///     until somebody is found,
-///  3. if nobody is within 50 km, the whole governorate is shown,
-///  4. workers with no known location come last.
 class FindWorkersUseCase {
   final AssistantRepository _repository;
   FindWorkersUseCase(this._repository);

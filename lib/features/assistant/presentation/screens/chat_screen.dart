@@ -12,9 +12,9 @@ class ChatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => sl<ChatCubit>()..init(),
-        child: const _ChatView(),
-      );
+    create: (_) => sl<ChatCubit>()..init(),
+    child: const _ChatView(),
+  );
 }
 
 class _ChatView extends StatefulWidget {
@@ -28,10 +28,10 @@ class _ChatViewState extends State<_ChatView> {
   final _scroll = ScrollController();
 
   static const _examples = [
-    'ماسورة المياه في المطبخ بتنزّ ميه',
-    'الكهربا بتفصل كل شوية',
-    'الحوض في الحمام مسدود',
+    'ماسورة المياه في المطبخ بتسرب',
     'باب الشقة الخشب مش بيقفل',
+    'الحوض في الحمام مسدود',
+    'الكهربا بتفصل كل شوية',
   ];
 
   @override
@@ -84,11 +84,13 @@ class _ChatViewState extends State<_ChatView> {
           if (state.error != null) {
             ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(
-                content: Text(state.error!),
-                backgroundColor: Colors.red,
-                behavior: SnackBarBehavior.floating,
-              ));
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(state.error!),
+                  backgroundColor: Colors.red,
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
           }
           _scrollDown();
         },
@@ -98,14 +100,20 @@ class _ChatViewState extends State<_ChatView> {
 
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Servixo AI',
-                  style: TextStyle(fontFamily: fontFamily)),
+              title: const Text(
+                'Servixo AI',
+                style: TextStyle(fontFamily: fontFamily),
+              ),
               actions: [
                 TextButton.icon(
-                  onPressed: state.ready ? () => _pickGovernorate(context) : null,
+                  onPressed: state.ready
+                      ? () => _pickGovernorate(context)
+                      : null,
                   icon: const Icon(Icons.location_on_outlined, size: 18),
-                  label: Text(state.governorate ?? 'Choose area',
-                      style: const TextStyle(fontFamily: fontFamily)),
+                  label: Text(
+                    state.governorate ?? 'Choose area',
+                    style: const TextStyle(fontFamily: fontFamily),
+                  ),
                 ),
               ],
             ),
@@ -143,7 +151,13 @@ class _ChatViewState extends State<_ChatView> {
                             minLines: 1,
                             maxLines: 4,
                             maxLength: ChatCubit.maxMessageLength,
-                            buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
+                            buildCounter:
+                                (
+                                  _, {
+                                  required currentLength,
+                                  required isFocused,
+                                  maxLength,
+                                }) => null,
                             textDirection: textDirectionOf(_ctrl.text),
                             onChanged: (_) => setState(() {}),
                             onSubmitted: (_) => _send(),
@@ -152,16 +166,24 @@ class _ChatViewState extends State<_ChatView> {
                               filled: true,
                               fillColor: Colors.white,
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 10),
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(24),
                                 borderSide: BorderSide(
-                                    color: colors.onSurface.withValues(alpha: 0.2)),
+                                  color: colors.onSurface.withValues(
+                                    alpha: 0.2,
+                                  ),
+                                ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(24),
                                 borderSide: BorderSide(
-                                    color: colors.onSurface.withValues(alpha: 0.2)),
+                                  color: colors.onSurface.withValues(
+                                    alpha: 0.2,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -203,15 +225,34 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.smart_toy_outlined, size: 64, color: colors.primary),
+            Center(
+              child: Container(
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey[300],
+                  boxShadow: [
+                    BoxShadow(
+                      color: colors.primary.withOpacity(0.3),
+                      blurRadius: 3,
+                      offset: Offset(-3, 6),
+                    ),
+                  ],
+                ),
+
+                child: Image.asset(aiChatPic, height: 105, width: 105),
+              ),
+            ),
             const SizedBox(height: 14),
-            Text('What needs fixing?',
-                style: TextStyle(
-                  fontFamily: fontFamily,
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: colors.onSurface,
-                )),
+            Text(
+              'What needs fixing?',
+              style: TextStyle(
+                fontFamily: fontFamily,
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: colors.onSurface,
+              ),
+            ),
             const SizedBox(height: 8),
             Text(
               'Describe the problem and I will explain it, tell you what you need to fix it, and recommend the right workers.',

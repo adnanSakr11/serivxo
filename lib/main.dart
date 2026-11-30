@@ -17,7 +17,7 @@ import 'features/setup/presentation/screens/complete_profile_screen.dart';
 import 'features/setup/presentation/screens/permissions_screen.dart';
 import 'features/setup/presentation/screens/profile_photo_screen.dart';
 import 'firebase_options.dart';
-import 'features/home/presentation/home_screen.dart';
+import 'features/home/presentation/screens/home_screen.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 

@@ -6,6 +6,11 @@ const String appLogo = 'assets/images/servixo logo.png';
 const String aiRobot = 'assets/images/Friendly AI Home Assistant Robot 1.png';
 const String onBoardingPic3 = 'assets/images/onboarding_pic_3.png';
 const String googleIcon = 'assets/images/google.png';
+const String aiChatPic = 'assets/images/chat_ai.png';
+const String siren = 'assets/images/siren.png';
+const String paintbrush = 'assets/images/painting-brush.png';
+const String screwDriver = 'assets/images/screwdriver.png';
+const String maintenance = 'assets/images/maintenance.png';
 
 class Gaps {
   final double h;

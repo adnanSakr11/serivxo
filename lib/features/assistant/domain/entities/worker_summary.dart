@@ -57,10 +57,6 @@ class WorkerMatch extends Equatable {
 
 class WorkersSearchResult extends Equatable {
   final List<WorkerMatch> matches;
-
-  /// The radius (km) that had workers: 10, 25 or 50.
-  /// Null = nobody inside 50 km (or distances unknown), so the whole
-  /// governorate is shown.
   final int? radiusKm;
   const WorkersSearchResult(this.matches, this.radiusKm);
 

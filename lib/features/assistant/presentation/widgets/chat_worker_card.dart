@@ -3,8 +3,8 @@ import '../../../../core/const/app_const.dart';
 import '../../domain/entities/worker_summary.dart';
 import 'message_bubble.dart' show textDirectionOf;
 
-class WorkerCard extends StatelessWidget {
-  const WorkerCard({super.key, required this.match});
+class ChatWorkerCard extends StatelessWidget {
+  const ChatWorkerCard({super.key, required this.match});
   final WorkerMatch match;
 
   @override
@@ -30,8 +30,9 @@ class WorkerCard extends StatelessWidget {
               CircleAvatar(
                 radius: 26,
                 backgroundColor: colors.primary.withValues(alpha: 0.1),
-                backgroundImage:
-                    w.photoUrl != null ? NetworkImage(w.photoUrl!) : null,
+                backgroundImage: w.photoUrl != null
+                    ? NetworkImage(w.photoUrl!)
+                    : null,
                 child: w.photoUrl == null
                     ? Icon(Icons.person_outline, color: colors.primary)
                     : null,
@@ -58,7 +59,11 @@ class WorkerCard extends StatelessWidget {
                         ),
                         if (w.isOnline) ...[
                           const SizedBox(width: 6),
-                          const Icon(Icons.circle, size: 10, color: Colors.green),
+                          const Icon(
+                            Icons.circle,
+                            size: 10,
+                            color: Colors.green,
+                          ),
                         ],
                       ],
                     ),
@@ -79,7 +84,9 @@ class WorkerCard extends StatelessWidget {
                           Text(
                             '★ ${rating.toStringAsFixed(1)} (${w.ratingCount})',
                             style: const TextStyle(
-                                fontFamily: fontFamily, fontSize: 13),
+                              fontFamily: fontFamily,
+                              fontSize: 13,
+                            ),
                           ),
                         if (distance != null)
                           Text(
@@ -87,7 +94,9 @@ class WorkerCard extends StatelessWidget {
                                 ? '< 1 km away'
                                 : '${distance.toStringAsFixed(1)} km away',
                             style: const TextStyle(
-                                fontFamily: fontFamily, fontSize: 13),
+                              fontFamily: fontFamily,
+                              fontSize: 13,
+                            ),
                           ),
                       ],
                     ),
@@ -129,8 +138,10 @@ class WorkerCard extends StatelessWidget {
                       width: 64,
                       height: 64,
                       color: colors.primary.withValues(alpha: 0.08),
-                      child: Icon(Icons.broken_image_outlined,
-                          color: colors.primary),
+                      child: Icon(
+                        Icons.broken_image_outlined,
+                        color: colors.primary,
+                      ),
                     ),
                   ),
                 ),
