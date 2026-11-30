@@ -3,10 +3,14 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:servixo/core/const/app_const.dart';
+import 'package:servixo/features/Emergency/presentation/screens/emergency_screen.dart';
+import 'package:servixo/features/Finishing/presentation/screens/finishing_screen.dart';
+import 'package:servixo/features/Tool%20Rental/presentation/screens/tool_rental_screen.dart';
 import 'package:servixo/features/assistant/presentation/screens/chat_screen.dart';
 import 'package:servixo/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:servixo/features/auth/presentation/screens/login_screen.dart';
 import 'package:servixo/features/home/presentation/widgets/worker_home_card.dart';
+import 'package:servixo/features/maintenance/presentation/screens/maintenance_screen.dart';
 import 'package:servixo/shared/presentation/widgets/app_search_bar.dart';
 import 'package:servixo/shared/presentation/widgets/features_container.dart';
 
@@ -168,6 +172,12 @@ class HomeScreen extends StatelessWidget {
                               width: 45,
                             ),
                             label: 'maintenance',
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => MaintenanceScreen(),
+                              ),
+                            ),
                           ),
                           FeaturesContainer(
                             backgroundColor: Color(0xffF4CAB6),
@@ -178,6 +188,13 @@ class HomeScreen extends StatelessWidget {
                               color: Color(0xff892B00),
                             ),
                             label: 'Emergency',
+
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => EmergencyScreen(),
+                              ),
+                            ),
                           ),
                           FeaturesContainer(
                             backgroundColor: Color(0xffE4D6F7),
@@ -188,6 +205,12 @@ class HomeScreen extends StatelessWidget {
                               color: Color(0xff8A38F5),
                             ),
                             label: 'Finishing',
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => FinishingScreen(),
+                              ),
+                            ),
                           ),
                           FeaturesContainer(
                             backgroundColor: Color(0xffD6E9D8),
@@ -198,6 +221,12 @@ class HomeScreen extends StatelessWidget {
                               color: Color(0xff074F00),
                             ),
                             label: 'Tool Rental',
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ToolRentalScreen(),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -246,7 +275,6 @@ class _WorkersList extends StatelessWidget {
           );
         }
         return ListView.builder(
-          
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: docs.length,
