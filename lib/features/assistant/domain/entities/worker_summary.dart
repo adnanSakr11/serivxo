@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 class WorkerSummary extends Equatable {
   final String uid;
   final String name;
+  final String phone;
   final String? photoUrl;
   final String craft;
   final int experienceYears;
@@ -18,6 +19,7 @@ class WorkerSummary extends Equatable {
     required this.uid,
     required this.name,
     required this.craft,
+    this.phone = '',
     this.photoUrl,
     this.experienceYears = 0,
     this.about = '',
@@ -39,7 +41,7 @@ class WorkerSummary extends Equatable {
 
   @override
   List<Object?> get props => [
-        uid, name, photoUrl, craft, experienceYears, about, portfolio,
+        uid, name, phone, photoUrl, craft, experienceYears, about, portfolio,
         lat, lng, isOnline, ratingSum, ratingCount,
       ];
 }

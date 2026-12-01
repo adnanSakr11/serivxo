@@ -27,11 +27,18 @@ import '../../features/auth/presentation/cubit/email_verification_cubit.dart';
 import '../../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../../features/auth/presentation/cubit/google_auth_cubit.dart';
 
+import '../../features/browse/presentation/cubit/workers_browse_cubit.dart';
 import '../../features/home/presentation/cubits/home_cubit.dart';
+import '../../features/orders/domain/repo/orders_repository.dart';
+import '../../features/orders/presentation/cubits/booking_cubit.dart';
+import '../../features/orders/presentation/cubits/orders_cubit.dart';
 import '../../features/setup/data/image_upload_service.dart';
 import '../../features/setup/presentation/cubits/complete_profile_cubit.dart';
 import '../../features/setup/presentation/cubits/permissions_cubit.dart';
 import '../../features/setup/presentation/cubits/profile_photo_cubit.dart';
+import '../../features/tools/data/tools_repository.dart';
+import '../../features/tools/presentation/cubit/add_tool_cubit.dart';
+import '../../features/tools/presentation/cubit/tools_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -47,6 +54,7 @@ Future<void> initDependencies() async {
   _registerSetup();
   _registerAuth();
   _registerAssistant();
+  _registerFeatures();
 }
 
 void _registerExternal() {
@@ -132,6 +140,53 @@ void _registerAssistant() {
       getContextUseCase: sl<GetCustomerContextUseCase>(),
       saveGovernorateUseCase: sl<SaveGovernorateUseCase>(),
       findWorkersUseCase: sl<FindWorkersUseCase>(),
+    ),
+  );
+}
+
+void _registerBooking() {
+  sl.registerLazySingleton(() => OrdersRepository(sl<FirebaseFirestore>()));
+  sl.registerFactory(
+    () => OrdersCubit(repo: sl<OrdersRepository>(), auth: sl<FirebaseAuth>()),
+  );
+  sl.registerFactory(
+    () => BookingCubit(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+      repo: sl<OrdersRepository>(),
+    ),
+  );
+}
+
+void _registerFeatures() {
+  // booking
+  sl.registerLazySingleton(() => OrdersRepository(sl<FirebaseFirestore>()));
+  sl.registerFactory(
+    () => OrdersCubit(repo: sl<OrdersRepository>(), auth: sl<FirebaseAuth>()),
+  );
+  sl.registerFactory(
+    () => BookingCubit(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+      repo: sl<OrdersRepository>(),
+    ),
+  );
+  // browse
+  sl.registerFactory(
+    () => WorkersBrowseCubit(
+      getContextUseCase: sl<GetCustomerContextUseCase>(),
+      findWorkersUseCase: sl<FindWorkersUseCase>(),
+    ),
+  );
+  // tools
+  sl.registerLazySingleton(
+    () => ToolsRepository(sl<FirebaseFirestore>(), sl<FirebaseAuth>()),
+  );
+  sl.registerFactory(() => ToolsCubit(repo: sl<ToolsRepository>()));
+  sl.registerFactory(
+    () => AddToolCubit(
+      repo: sl<ToolsRepository>(),
+      uploader: sl<ImageUploadService>(),
     ),
   );
 }

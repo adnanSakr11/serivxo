@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:servixo/core/di/injection.dart';
 import 'package:servixo/core/theme/app_theme.dart';
-import 'package:servixo/debug/eval_runner.dart';
 import 'package:servixo/features/assistant/presentation/screens/chat_screen.dart';
 import 'package:servixo/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:servixo/features/auth/presentation/cubit/forgot_password_cubit.dart';
@@ -13,7 +12,7 @@ import 'package:servixo/features/auth/presentation/screens/forgot_password_page.
 import 'package:servixo/features/auth/presentation/screens/login_screen.dart';
 import 'package:servixo/features/auth/presentation/screens/signup_screen.dart';
 import 'package:servixo/shared/presentation/screens/splash_screen.dart';
-import 'features/home/presentation/screens/worker_home_screen.dart';
+import 'features/worker/presentation/screens/worker_home_screen.dart';
 import 'features/setup/presentation/screens/complete_profile_screen.dart';
 import 'features/setup/presentation/screens/permissions_screen.dart';
 import 'features/setup/presentation/screens/profile_photo_screen.dart';
@@ -31,7 +30,6 @@ Future<void> main() async {
         : AndroidPlayIntegrityProvider(),
   );
   await initDependencies();
-  if (kDebugMode) runEvaluation();
   runApp(const Servixo());
 }
 

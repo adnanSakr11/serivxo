@@ -7,8 +7,11 @@ import 'package:servixo/features/home/presentation/screens/home_tab.dart';
 import 'package:servixo/features/home/presentation/widgets/app_bottom_nav.dart';
 import 'package:servixo/features/services/presentation/screens/services_screen.dart';
 
+import '../../../orders/presentation/screens/orders_screen.dart';
 import '../../../services/presentation/screens/more_screen.dart';
-import '../../../services/presentation/screens/orders_screen.dart';
+
+/// Other screens (e.g. booking confirmation) set this to switch the home tab.
+final ValueNotifier<int?> homeTabRequest = ValueNotifier<int?>(null);
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -16,9 +19,9 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => sl<HomeCubit>()..load(),
-        child: const _HomeShell(),
-      );
+    create: (_) => sl<HomeCubit>()..load(),
+    child: const _HomeShell(),
+  );
 }
 
 class _HomeShell extends StatefulWidget {
@@ -30,9 +33,26 @@ class _HomeShell extends StatefulWidget {
 class _HomeShellState extends State<_HomeShell> {
   static const _chatIndex = 2;
   int _index = 0;
-  // Tabs are built the first time they are opened (so the chat doesn't
-  // ask for the governorate while the user is still on Home).
   final Set<int> _visited = {0};
+
+  @override
+  void initState() {
+    super.initState();
+    homeTabRequest.addListener(_onTabRequest);
+  }
+
+  @override
+  void dispose() {
+    homeTabRequest.removeListener(_onTabRequest);
+    super.dispose();
+  }
+
+  void _onTabRequest() {
+    final i = homeTabRequest.value;
+    if (i == null) return;
+    homeTabRequest.value = null;
+    _select(i);
+  }
 
   void _select(int i) {
     if (i == _index) return;
@@ -45,12 +65,12 @@ class _HomeShellState extends State<_HomeShell> {
   }
 
   Widget _page(int i) => switch (i) {
-        0 => HomeTab(onOpenChat: () => _select(_chatIndex)),
-        1 => const ServicesScreen(),
-        2 => const ChatScreen(),
-        3 => const OrdersScreen(),
-        _ => const MoreScreen(),
-      };
+    0 => HomeTab(onOpenChat: () => _select(_chatIndex)),
+    1 => const ServicesScreen(),
+    2 => const ChatScreen(),
+    3 => const OrdersScreen(),
+    _ => const MoreScreen(),
+  };
 
   @override
   Widget build(BuildContext context) {

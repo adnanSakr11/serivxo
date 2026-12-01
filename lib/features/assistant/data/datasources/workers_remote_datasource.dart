@@ -8,7 +8,7 @@ class WorkersRemoteDataSource {
 
   /// Workers with a finished profile, of [craft], who serve [governorate].
   /// Ranking by distance/score happens in FindWorkersUseCase.
-    Future<List<WorkerSummary>> fetch({
+  Future<List<WorkerSummary>> fetch({
     String? craft,
     required String governorate,
   }) async {
@@ -28,6 +28,7 @@ class WorkersRemoteDataSource {
     return WorkerSummary(
       uid: uid,
       name: (data[AppConfig.fieldName] as String?) ?? 'Worker',
+      phone: (data[AppConfig.fieldPhone] as String?) ?? '',
       photoUrl: data[AppConfig.fieldPhoto] as String?,
       craft: (data[AppConfig.fieldCraft] as String?) ?? '',
       experienceYears: (data[AppConfig.fieldExperience] as num?)?.toInt() ?? 0,

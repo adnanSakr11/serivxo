@@ -5,7 +5,7 @@ class AppConfig {
   static const String imgbbUploadUrl = 'https://api.imgbb.com/1/upload';
 
   static const String assistantModel = 'gemini-3.5-flash-lite';
-  
+
   // Collections
   static const String usersCollection = 'users'; // customers only
   static const String workersCollection = 'workers'; // workers only

@@ -5,7 +5,7 @@ import 'package:servixo/core/navigation/account_resolver.dart';
 import 'package:servixo/features/auth/presentation/screens/login_screen.dart';
 import 'package:servixo/features/setup/presentation/screens/permissions_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
-import '../../features/home/presentation/screens/worker_home_screen.dart';
+import '../../features/worker/presentation/screens/worker_home_screen.dart';
 import '../../features/setup/presentation/screens/complete_profile_screen.dart';
 
 Future<String> resolvePostVerifiedRoute() async {
