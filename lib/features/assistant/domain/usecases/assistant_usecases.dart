@@ -36,8 +36,8 @@ class FindWorkersUseCase {
 
   static const List<int> radiusBandsKm = [10, 25, 50];
 
-  Future<Either<Failure, WorkersSearchResult>> call({
-    required String craft,
+    Future<Either<Failure, WorkersSearchResult>> call({
+    String? craft,
     required String governorate,
     double? lat,
     double? lng,

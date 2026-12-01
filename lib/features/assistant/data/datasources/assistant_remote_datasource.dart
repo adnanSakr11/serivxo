@@ -44,46 +44,46 @@ Rules:
 ''';
 
   Future<AssistantReply> send(String message) async {
-  const retryDelays = [Duration(seconds: 1), Duration(seconds: 3)];
+    const retryDelays = [Duration(seconds: 1), Duration(seconds: 3)];
 
-  for (var attempt = 0;; attempt++) {
-    try {
-      final response = await _chat.sendMessage(Content.text(message));
-      return _parse(response.text);
-    } catch (e, st) {
-      AppLogger.e(
-        'Assistant request failed (${e.runtimeType}), attempt ${attempt + 1}',
-        e,
-        st,
-      );
-      final m = e.toString().toLowerCase();
+    for (var attempt = 0;; attempt++) {
+      try {
+        final response = await _chat.sendMessage(Content.text(message));
+        return _parse(response.text);
+      } catch (e, st) {
+        AppLogger.e(
+          'Assistant request failed (${e.runtimeType}), attempt ${attempt + 1}',
+          e,
+          st,
+        );
+        final m = e.toString().toLowerCase();
 
-      final quota = m.contains('quota') ||
-          m.contains('429') ||
-          m.contains('resource_exhausted') ||
-          m.contains('rate limit');
-      final busy = m.contains('high demand') ||
-          m.contains('overloaded') ||
-          m.contains('[503]') ||
-          m.contains('[500]') ||
-          m.contains('unavailable');
+        final quota = m.contains('quota') ||
+            m.contains('429') ||
+            m.contains('resource_exhausted') ||
+            m.contains('rate limit');
+        final busy = m.contains('high demand') ||
+            m.contains('overloaded') ||
+            m.contains('[503]') ||
+            m.contains('[500]') ||
+            m.contains('unavailable');
 
-      // Temporary overload on Google's side: wait a bit and try again.
-      if (busy && attempt < retryDelays.length) {
-        await Future.delayed(retryDelays[attempt]);
-        continue;
+        // Temporary overload on Google's side: wait a bit and try again.
+        if (busy && attempt < retryDelays.length) {
+          await Future.delayed(retryDelays[attempt]);
+          continue;
+        }
+        if (quota || busy) throw const RateLimitException();
+
+        if (m.contains('socketexception') ||
+            m.contains('failed host lookup') ||
+            m.contains('network')) {
+          throw const NetworkException();
+        }
+        throw ServerException(e.toString());
       }
-      if (quota || busy) throw const RateLimitException();
-
-      if (m.contains('socketexception') ||
-          m.contains('failed host lookup') ||
-          m.contains('network')) {
-        throw const NetworkException();
-      }
-      throw ServerException(e.toString());
     }
   }
-}
 
   AssistantReply _parse(String? raw) {
     final text = (raw ?? '').trim();
@@ -102,6 +102,7 @@ Rules:
         reply: text.isEmpty
             ? 'Sorry, I could not understand that. Try again.'
             : text,
+        parsed: false,
       );
     }
 

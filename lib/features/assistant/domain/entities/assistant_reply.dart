@@ -14,6 +14,7 @@ class AssistantReply extends Equatable {
   final List<String> tools;
   final String? safetyNote;
   final bool needsMoreInfo;
+  final bool parsed;
 
   const AssistantReply({
     required this.reply,
@@ -23,9 +24,18 @@ class AssistantReply extends Equatable {
     this.tools = const [],
     this.safetyNote,
     this.needsMoreInfo = false,
+    this.parsed = true,
   });
 
   @override
-  List<Object?> get props =>
-      [reply, craft, severity, diySafe, tools, safetyNote, needsMoreInfo];
+  List<Object?> get props => [
+        reply,
+        craft,
+        severity,
+        diySafe,
+        tools,
+        safetyNote,
+        needsMoreInfo,
+        parsed,
+      ];
 }

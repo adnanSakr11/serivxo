@@ -8,17 +8,18 @@ class WorkersRemoteDataSource {
 
   /// Workers with a finished profile, of [craft], who serve [governorate].
   /// Ranking by distance/score happens in FindWorkersUseCase.
-  Future<List<WorkerSummary>> fetch({
-    required String craft,
+    Future<List<WorkerSummary>> fetch({
+    String? craft,
     required String governorate,
   }) async {
-    final snap = await _db
+    var query = _db
         .collection(AppConfig.workersCollection)
-        .where(AppConfig.fieldCraft, isEqualTo: craft)
         .where(AppConfig.fieldAreas, arrayContains: governorate)
-        .where(AppConfig.fieldProfileComplete, isEqualTo: true)
-        .limit(50)
-        .get();
+        .where(AppConfig.fieldProfileComplete, isEqualTo: true);
+    if (craft != null) {
+      query = query.where(AppConfig.fieldCraft, isEqualTo: craft);
+    }
+    final snap = await query.limit(50).get();
     return snap.docs.map((d) => _fromDoc(d.id, d.data())).toList();
   }
 

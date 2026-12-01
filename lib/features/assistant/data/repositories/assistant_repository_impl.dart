@@ -29,8 +29,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
       _guard(() => _assistant.send(message));
 
   @override
+    @override
   Future<Either<Failure, List<WorkerSummary>>> fetchWorkers({
-    required String craft,
+    String? craft,
     required String governorate,
   }) =>
       _guard(() => _workers.fetch(craft: craft, governorate: governorate));

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:servixo/core/di/injection.dart';
 import 'package:servixo/core/theme/app_theme.dart';
+import 'package:servixo/debug/eval_runner.dart';
 import 'package:servixo/features/assistant/presentation/screens/chat_screen.dart';
 import 'package:servixo/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:servixo/features/auth/presentation/cubit/forgot_password_cubit.dart';
@@ -30,6 +31,7 @@ Future<void> main() async {
         : AndroidPlayIntegrityProvider(),
   );
   await initDependencies();
+  if (kDebugMode) runEvaluation();
   runApp(const Servixo());
 }
 

@@ -27,6 +27,7 @@ import '../../features/auth/presentation/cubit/email_verification_cubit.dart';
 import '../../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../../features/auth/presentation/cubit/google_auth_cubit.dart';
 
+import '../../features/home/presentation/cubits/home_cubit.dart';
 import '../../features/setup/data/image_upload_service.dart';
 import '../../features/setup/presentation/cubits/complete_profile_cubit.dart';
 import '../../features/setup/presentation/cubits/permissions_cubit.dart';
@@ -88,7 +89,9 @@ void _registerSetup() {
 }
 
 void _registerAssistant() {
-  sl.registerLazySingleton(() => WorkersRemoteDataSource(sl<FirebaseFirestore>()));
+  sl.registerLazySingleton(
+    () => WorkersRemoteDataSource(sl<FirebaseFirestore>()),
+  );
 
   sl.registerLazySingleton(
     () => CustomerRemoteDataSource(
@@ -110,7 +113,9 @@ void _registerAssistant() {
 
   sl.registerFactory(() => AskAssistantUseCase(sl<AssistantRepository>()));
   sl.registerFactory(() => FindWorkersUseCase(sl<AssistantRepository>()));
-  sl.registerFactory(() => GetCustomerContextUseCase(sl<AssistantRepository>()));
+  sl.registerFactory(
+    () => GetCustomerContextUseCase(sl<AssistantRepository>()),
+  );
   sl.registerFactory(() => SaveGovernorateUseCase(sl<AssistantRepository>()));
 
   sl.registerFactory(
@@ -119,6 +124,14 @@ void _registerAssistant() {
       findWorkersUseCase: sl<FindWorkersUseCase>(),
       getContextUseCase: sl<GetCustomerContextUseCase>(),
       saveGovernorateUseCase: sl<SaveGovernorateUseCase>(),
+    ),
+  );
+
+  sl.registerFactory(
+    () => HomeCubit(
+      getContextUseCase: sl<GetCustomerContextUseCase>(),
+      saveGovernorateUseCase: sl<SaveGovernorateUseCase>(),
+      findWorkersUseCase: sl<FindWorkersUseCase>(),
     ),
   );
 }
