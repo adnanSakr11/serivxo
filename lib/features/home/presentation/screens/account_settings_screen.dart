@@ -7,6 +7,7 @@ import 'package:servixo/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:servixo/features/auth/presentation/screens/login_screen.dart';
 import 'package:servixo/features/home/presentation/cubits/home_cubit.dart';
 import 'package:servixo/features/home/presentation/widgets/pick_governorate.dart';
+import 'package:servixo/features/profile/presentation/screens/edit_profile_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 /// Must be called from a context under the HomeCubit provider.
@@ -22,10 +23,15 @@ void openAccountSettings(BuildContext context) {
   );
 }
 
-class AccountSettingsScreen extends StatelessWidget {
+class AccountSettingsScreen extends StatefulWidget {
   const AccountSettingsScreen({super.key});
 
-  Future<void> _logout(BuildContext context) async {
+  @override
+  State<AccountSettingsScreen> createState() => _AccountSettingsScreenState();
+}
+
+class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
+  Future<void> _logout() async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -42,10 +48,19 @@ class AccountSettingsScreen extends StatelessWidget {
         ],
       ),
     );
-    if (ok != true || !context.mounted) return;
+    if (ok != true || !mounted) return;
     await context.read<AuthCubit>().signOut();
-    if (!context.mounted) return;
+    if (!mounted) return;
     Navigator.pushNamedAndRemoveUntil(context, LoginScreen.id, (_) => false);
+  }
+
+  Future<void> _editProfile() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+    );
+    // Name / photo may have changed: rebuild with the fresh FirebaseAuth user.
+    if (mounted) setState(() {});
   }
 
   @override
@@ -100,6 +115,12 @@ class AccountSettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             SettingsTile(
+              icon: Icons.edit_outlined,
+              title: 'Edit profile',
+              subtitle: 'Change your photo or name',
+              onTap: _editProfile,
+            ),
+            SettingsTile(
               icon: Icons.location_on_outlined,
               title: 'Governorate',
               subtitle: state.governorate ?? 'Not set',
@@ -115,7 +136,7 @@ class AccountSettingsScreen extends StatelessWidget {
               icon: Icons.logout_rounded,
               title: 'Log out',
               color: Colors.red,
-              onTap: () => _logout(context),
+              onTap: _logout,
             ),
           ],
         ),

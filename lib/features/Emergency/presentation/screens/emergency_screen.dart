@@ -78,9 +78,10 @@ class _EmergencyViewState extends State<_EmergencyView> {
   /// Online workers first, each group nearest first (input is already
   /// sorted by distance).
   List<WorkerMatch> _ordered(List<WorkerMatch> list) => [
-        ...list.where((m) => m.worker.isOnline),
-        ...list.where((m) => !m.worker.isOnline),
-      ];
+      ...list.where((m) => m.worker.isAvailable && m.worker.isOnline),
+      ...list.where((m) => m.worker.isAvailable && !m.worker.isOnline),
+      ...list.where((m) => !m.worker.isAvailable),
+    ];
 
   @override
   Widget build(BuildContext context) {

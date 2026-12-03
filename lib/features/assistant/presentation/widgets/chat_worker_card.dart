@@ -118,6 +118,16 @@ class ChatWorkerCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (!w.isAvailable)
+              Text(
+                'Unavailable now',
+                style: TextStyle(
+                  fontFamily: fontFamily,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.orange.shade800,
+                ),
+              ),
             if (w.about.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(

@@ -32,6 +32,7 @@ import '../../features/home/presentation/cubits/home_cubit.dart';
 import '../../features/orders/domain/repo/orders_repository.dart';
 import '../../features/orders/presentation/cubits/booking_cubit.dart';
 import '../../features/orders/presentation/cubits/orders_cubit.dart';
+import '../../features/profile/presentation/cubit/edit_profile_cubit.dart';
 import '../../features/setup/data/image_upload_service.dart';
 import '../../features/setup/presentation/cubits/complete_profile_cubit.dart';
 import '../../features/setup/presentation/cubits/permissions_cubit.dart';
@@ -39,10 +40,10 @@ import '../../features/setup/presentation/cubits/profile_photo_cubit.dart';
 import '../../features/tools/data/tools_repository.dart';
 import '../../features/tools/presentation/cubit/add_tool_cubit.dart';
 import '../../features/tools/presentation/cubit/tools_cubit.dart';
+import '../../features/worker/presentation/cubits/worker_session_cubit.dart';
 
 final sl = GetIt.instance;
 
-/// Web client ID (client_type 3) from android/app/google-services.json
 const _googleWebClientId =
     '824198365233-3fq7m636hh6nrjcn2p14sk1cjed43kvl.apps.googleusercontent.com';
 
@@ -144,20 +145,6 @@ void _registerAssistant() {
   );
 }
 
-void _registerBooking() {
-  sl.registerLazySingleton(() => OrdersRepository(sl<FirebaseFirestore>()));
-  sl.registerFactory(
-    () => OrdersCubit(repo: sl<OrdersRepository>(), auth: sl<FirebaseAuth>()),
-  );
-  sl.registerFactory(
-    () => BookingCubit(
-      auth: sl<FirebaseAuth>(),
-      firestore: sl<FirebaseFirestore>(),
-      repo: sl<OrdersRepository>(),
-    ),
-  );
-}
-
 void _registerFeatures() {
   // booking
   sl.registerLazySingleton(() => OrdersRepository(sl<FirebaseFirestore>()));
@@ -189,6 +176,15 @@ void _registerFeatures() {
       uploader: sl<ImageUploadService>(),
     ),
   );
+  sl.registerFactory(() => WorkerSessionCubit(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+    ));
+sl.registerFactory(() => EditProfileCubit(
+      auth: sl<FirebaseAuth>(),
+      firestore: sl<FirebaseFirestore>(),
+      uploader: sl<ImageUploadService>(),
+    ));
 }
 
 void _registerAuth() {

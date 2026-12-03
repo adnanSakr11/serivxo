@@ -14,11 +14,13 @@ class WorkerSummary extends Equatable {
   final bool isOnline;
   final double ratingSum;
   final int ratingCount;
+  final bool isAvailable;
 
   const WorkerSummary({
     required this.uid,
     required this.name,
     required this.craft,
+    required this.isAvailable,
     this.phone = '',
     this.photoUrl,
     this.experienceYears = 0,
@@ -41,9 +43,21 @@ class WorkerSummary extends Equatable {
 
   @override
   List<Object?> get props => [
-        uid, name, phone, photoUrl, craft, experienceYears, about, portfolio,
-        lat, lng, isOnline, ratingSum, ratingCount,
-      ];
+    uid,
+    name,
+    phone,
+    photoUrl,
+    craft,
+    experienceYears,
+    about,
+    portfolio,
+    lat,
+    lng,
+    isOnline,
+    ratingSum,
+    ratingCount,
+    isAvailable
+  ];
 }
 
 class WorkerMatch extends Equatable {

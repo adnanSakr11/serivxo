@@ -38,4 +38,5 @@ class AppConfig {
   static const String fieldPortfolio = 'portfolio';
   static const String fieldRatingSum = 'ratingSum';
   static const String fieldRatingCount = 'ratingCount';
+  static const String fieldIsAvailable = 'isAvailable';
 }

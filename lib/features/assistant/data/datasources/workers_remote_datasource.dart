@@ -42,6 +42,7 @@ class WorkersRemoteDataSource {
       isOnline: data[AppConfig.fieldIsOnline] == true,
       ratingSum: (data[AppConfig.fieldRatingSum] as num?)?.toDouble() ?? 0,
       ratingCount: (data[AppConfig.fieldRatingCount] as num?)?.toInt() ?? 0,
+      isAvailable: data[AppConfig.fieldIsAvailable] != false,
     );
   }
 }

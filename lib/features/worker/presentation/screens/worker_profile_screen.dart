@@ -172,16 +172,16 @@ class WorkerProfileScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
           child: AuthButton(
-            text: 'Book a visit',
-            backgroundColor: colors.primary,
-            textColor: colors.surface,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => BookingFormScreen(worker: worker),
-              ),
-            ),
-          ),
+  text: worker.isAvailable ? 'Book a visit' : 'Currently unavailable',
+  backgroundColor: worker.isAvailable ? colors.primary : Colors.grey,
+  textColor: colors.surface,
+  onTap: worker.isAvailable
+      ? () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => BookingFormScreen(worker: worker)),
+          )
+      : null,
+),
         ),
       ),
     );
