@@ -19,12 +19,16 @@ class _WorkerJobsTabState extends State<WorkerJobsTab> {
     OrderStatus.pending: 'New',
     OrderStatus.accepted: 'Accepted',
     OrderStatus.rejected: 'Rejected',
+    OrderStatus.completed: 'Completed',
+    OrderStatus.cancelled: 'Cancelled',
   };
 
   static const _empty = {
     OrderStatus.pending: 'No new requests.',
     OrderStatus.accepted: 'No accepted jobs yet.',
     OrderStatus.rejected: 'No rejected requests.',
+    OrderStatus.completed: 'No completed jobs yet.',
+    OrderStatus.cancelled: 'No cancelled requests.',
   };
 
   @override

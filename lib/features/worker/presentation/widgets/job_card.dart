@@ -27,6 +27,10 @@ String _ago(DateTime? t) {
       return ('Accepted', Colors.green.shade700);
     case OrderStatus.rejected:
       return ('Rejected', Colors.red.shade700);
+    case OrderStatus.completed:
+      return ('Completed', Colors.blue.shade700);
+    case OrderStatus.cancelled:
+      return ('Cancelled', Colors.grey.shade700);
   }
 }
 

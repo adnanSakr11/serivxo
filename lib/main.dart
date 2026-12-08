@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:servixo/core/di/injection.dart';
+import 'package:servixo/core/logging/app_logger.dart';
 import 'package:servixo/core/theme/app_theme.dart';
 import 'package:servixo/features/assistant/presentation/screens/chat_screen.dart';
 import 'package:servixo/features/auth/presentation/cubit/auth_cubit.dart';
@@ -21,14 +22,27 @@ import 'features/home/presentation/screens/home_screen.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 
+// Optional: flutter run --dart-define=APPCHECK_DEBUG_TOKEN=your-uuid
+const _appCheckDebugToken = String.fromEnvironment('APPCHECK_DEBUG_TOKEN');
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await FirebaseAppCheck.instance.activate(
-    providerAndroid: kDebugMode
-        ? AndroidDebugProvider()
-        : AndroidPlayIntegrityProvider(),
-  );
+
+  // App Check must never stop the app from starting.
+  try {
+    await FirebaseAppCheck.instance.activate(
+      providerAndroid: kDebugMode
+          ? AndroidDebugProvider(
+              debugToken:
+                  _appCheckDebugToken.isEmpty ? null : _appCheckDebugToken,
+            )
+          : AndroidPlayIntegrityProvider(),
+    );
+  } catch (e, st) {
+    AppLogger.e('App Check activation failed', e, st);
+  }
+
   await initDependencies();
   runApp(const Servixo());
 }

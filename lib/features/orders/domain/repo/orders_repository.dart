@@ -61,6 +61,38 @@ class OrdersRepository {
         'updatedAt': FieldValue.serverTimestamp(),
       });
 
+  /// Saves the review, updates the worker's rating totals and completes the
+  /// order in one batch (all succeed or none).
+  Future<void> submitReview({
+    required BookingOrder order,
+    required double rating,
+    required String comment,
+  }) async {
+    final workerRef =
+        _db.collection(AppConfig.workersCollection).doc(order.workerId);
+    final batch = _db.batch();
+
+    // review id = order id, so one order can only have one review
+    batch.set(workerRef.collection(reviewsSubcollection).doc(order.id), {
+      'customerId': order.customerId,
+      'customerName': order.customerName,
+      'rating': rating,
+      'comment': comment,
+      'orderId': order.id,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    batch.update(workerRef, {
+      AppConfig.fieldRatingSum: FieldValue.increment(rating),
+      AppConfig.fieldRatingCount: FieldValue.increment(1),
+    });
+    batch.update(_col.doc(order.id), {
+      'status': OrderStatus.completed.name,
+      'rating': rating,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    await batch.commit();
+  }
+
   Future<List<WorkerReview>> reviews(String workerId) async {
     final snap = await _db
         .collection(AppConfig.workersCollection)
@@ -98,6 +130,7 @@ class OrdersRepository {
       status: OrderStatus.from(m['status'] as String?),
       rejectionReason: m['rejectionReason'] as String?,
       createdAt: (m['createdAt'] as Timestamp?)?.toDate(),
+      rating: (m['rating'] as num?)?.toDouble(),
     );
   }
 }

@@ -58,32 +58,35 @@ class _ViewState extends State<_View> {
       ),
       body: Column(
         children: [
-          SizedBox(
-            height: 54,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    label: const Text('All'),
-                    selected: _craft == null,
-                    onSelected: (_) => setState(() => _craft = null),
-                  ),
-                ),
-                for (final c in widget.crafts)
+          // A single service has nothing to filter by.
+          if (widget.crafts.length > 1)
+            SizedBox(
+              height: 54,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                children: [
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: Text(c),
-                      selected: _craft == c,
-                      onSelected: (_) => setState(() => _craft = c),
+                      label: const Text('All'),
+                      selected: _craft == null,
+                      onSelected: (_) => setState(() => _craft = null),
                     ),
                   ),
-              ],
+                  for (final c in widget.crafts)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(c),
+                        selected: _craft == c,
+                        onSelected: (_) => setState(() => _craft = c),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
           Expanded(
             child: BlocBuilder<WorkersBrowseCubit, WorkersBrowseState>(
               builder: (context, state) {
@@ -96,9 +99,8 @@ class _ViewState extends State<_View> {
                 } else if (state.governorate == null) {
                   body = _hint('Choose your governorate from Home first.');
                 } else {
-                  final wanted = _craft == null
-                      ? widget.crafts.toSet()
-                      : {_craft!};
+                  final wanted =
+                      _craft == null ? widget.crafts.toSet() : {_craft!};
                   final matches = state.matchesFor(wanted);
                   body = matches.isEmpty
                       ? _hint('No professionals here yet.')

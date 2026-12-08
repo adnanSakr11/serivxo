@@ -13,7 +13,9 @@ const List<String> kTimeSlots = [
 enum OrderStatus {
   pending,
   accepted,
-  rejected;
+  rejected,
+  completed,
+  cancelled;
 
   static OrderStatus from(String? v) => OrderStatus.values.firstWhere(
         (e) => e.name == v,
@@ -58,6 +60,7 @@ class BookingOrder extends Equatable {
   final OrderStatus status;
   final String? rejectionReason;
   final DateTime? createdAt;
+  final double? rating; // set once the customer reviews the job
 
   const BookingOrder({
     required this.id,
@@ -76,13 +79,27 @@ class BookingOrder extends Equatable {
     this.status = OrderStatus.pending,
     this.rejectionReason,
     this.createdAt,
+    this.rating,
   });
+
+  /// The visit day has arrived (or passed).
+  bool get visitPassed {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    return !date.isAfter(today);
+  }
+
+  bool get canRate => status == OrderStatus.accepted && visitPassed;
+
+  bool get canCancel =>
+      status == OrderStatus.pending ||
+      (status == OrderStatus.accepted && !visitPassed);
 
   @override
   List<Object?> get props => [
         id, customerId, customerName, customerPhone, workerId, workerName,
         workerPhoto, craft, title, description, address, date, timeSlot,
-        status, rejectionReason, createdAt,
+        status, rejectionReason, createdAt, rating,
       ];
 }
 
