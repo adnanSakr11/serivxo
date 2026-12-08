@@ -7,7 +7,8 @@
       "request": "launch",
       "type": "dart",
       "args": [
-        "--dart-define=IMGBB_API_KEY=25f2fdda3a7d61543363500454a371de"
+        "--dart-define=IMGBB_API_KEY=25f2fdda3a7d61543363500454a371de",
+        "--dart-define=APPCHECK_DEBUG_TOKEN=b9e521c0-74cd-419e-ba4c-6655510137a1"
       ]
     }
   ]

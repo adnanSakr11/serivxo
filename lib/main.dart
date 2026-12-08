@@ -22,8 +22,9 @@ import 'features/home/presentation/screens/home_screen.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 
-// Optional: flutter run --dart-define=APPCHECK_DEBUG_TOKEN=your-uuid
+
 const _appCheckDebugToken = String.fromEnvironment('APPCHECK_DEBUG_TOKEN');
+const _useDebugAppCheck = bool.fromEnvironment('USE_DEBUG_APPCHECK');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +33,7 @@ Future<void> main() async {
   // App Check must never stop the app from starting.
   try {
     await FirebaseAppCheck.instance.activate(
-      providerAndroid: kDebugMode
+      providerAndroid: (kDebugMode || _useDebugAppCheck)
           ? AndroidDebugProvider(
               debugToken:
                   _appCheckDebugToken.isEmpty ? null : _appCheckDebugToken,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:servixo/core/const/app_const.dart';
 import 'package:servixo/core/const/service_data.dart';
+import 'package:servixo/features/browse/presentation/screens/craft_group_screen.dart';
 
 class ServicesScreen extends StatelessWidget {
   const ServicesScreen({super.key});
@@ -40,7 +41,16 @@ class ServicesScreen extends StatelessWidget {
           final craft = crafts[i];
           return InkWell(
             borderRadius: BorderRadius.circular(18),
-            onTap: () {},
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => CraftGroupScreen(
+                  title: craft,
+                  crafts: [craft],
+                  initialCraft: craft,
+                ),
+              ),
+            ),
             child: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
